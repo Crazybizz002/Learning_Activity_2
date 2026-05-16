@@ -1,0 +1,41 @@
+import random
+
+def make_password(length, upper, lower, numbers):
+    chars = ""
+
+    if upper:
+        chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+    if lower:
+        chars += "abcdefghijklmnopqrstuvwxyz"
+
+    if numbers:
+        chars += "0123456789"
+
+    password = ""
+
+    for i in range(length):
+        password += random.choice(chars)
+
+    return password
+
+
+def main():
+    length = int(input("Enter password length: "))
+
+    upper = input("Include uppercase letters? (y/n): ") == "y"
+    lower = input("Include lowercase letters? (y/n): ") == "y"
+    numbers = input("Include numbers? (y/n): ") == "y"
+
+    if upper == False and lower == False and numbers == False:
+        print("Choose at least one option.")
+        return
+
+    password = make_password(length, upper, lower, numbers)
+
+    print("Password generated with", length, "length")
+    print(password)
+
+
+if __name__ == "__main__":
+    main()
